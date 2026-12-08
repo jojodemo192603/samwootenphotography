@@ -278,3 +278,7 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
 .video-hero .btn.outline:hover { background: #fff; color: var(--ink); }
 @media (max-width: 900px) { .video-hero { min-height: 82svh; } .video-hero .intro-text { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .video-hero video { display: none; } .video-hero { background: #111 center / cover; } }
+
+.video-hero video { background: #111 url(../video/poster.jpg) center / cover; }
+@media (max-width: 900px) { .video-hero video { background-image: url(../video/poster-m.jpg); } }
+@media (prefers-reduced-motion: reduce) { .video-hero { background-image: url(../video/poster.jpg); } }

@@ -265,3 +265,16 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
 .peek { padding-bottom: clamp(56px, 8vw, 110px); }
 @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .prestige .names { flex-direction: row; gap: 4px 0; font-size: 18px; } .prestige .names li:not(:last-child)::after { content: "·" !important; margin: 0 .5em; } }
+
+/* Video hero: shown when video/shoot.mp4 exists. The film plays behind the words and the two buttons. */
+.video-hero { position: relative; min-height: min(86svh, 900px); display: grid; align-items: end; overflow: hidden; background: #111; color: #fff; }
+.video-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.18) 60%, rgba(0,0,0,.3)); }
+.video-hero .intro-text { position: relative; z-index: 1; max-width: 880px; padding: clamp(40px, 7vw, 96px) var(--m); }
+.video-hero .label, .video-hero .lede { color: rgba(255,255,255,.86); }
+.video-hero .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.video-hero .btn.outline { background: transparent; color: #fff; }
+.video-hero .btn:hover { background: transparent; color: #fff; }
+.video-hero .btn.outline:hover { background: #fff; color: var(--ink); }
+@media (max-width: 900px) { .video-hero { min-height: 82svh; } .video-hero .intro-text { text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .video-hero video { display: none; } .video-hero { background: #111 center / cover; } }

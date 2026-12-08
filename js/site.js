@@ -11,12 +11,13 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('[data-reveal], .grid .tile').forEach(el => io.observe(el));
 
-  // Home slideshow: crossfade through photographs.
-  const lens = [...document.querySelectorAll('.slides img')];
-  if (lens.length > 1 && !reduce) {
+  // Home slideshows: each column crossfades through its photographs, one column at a time.
+  if (!reduce) document.querySelectorAll('.slides').forEach((box, n) => {
+    const imgs = [...box.querySelectorAll('img')];
+    if (imgs.length < 2) return;
     let i = 0;
-    setInterval(() => { lens[i].classList.remove('on'); i = (i + 1) % lens.length; lens[i].classList.add('on'); }, 4500);
-  }
+    setTimeout(() => setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 5400), n * 1800);
+  });
 
   // Show finder: filter Diamond Back albums as you type.
   const input = document.querySelector('[data-finder]');

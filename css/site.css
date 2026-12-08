@@ -178,3 +178,23 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important; }
   .js [data-reveal] > *, .js .grid .tile { opacity: 1; transform: none; }
 }
+
+/* People-first home */
+.hero.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 20px); }
+.hero.trio .slides { height: min(76svh, 44vw); min-height: 300px; }
+.hero.trio .slides img { object-position: 50% 22%; }
+.after-grid { margin: 28px 0 0 !important; }
+.services { padding: 0 var(--m) clamp(64px, 9vw, 130px); max-width: 1180px; margin: 0 auto; }
+.services ul { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
+.services h3 { font-size: 26px; margin-bottom: 10px; }
+.services li p { margin: 0; color: var(--muted); font-size: 16px; }
+.services p.center { margin: 0; }
+.also { font-size: 13px; line-height: 2; max-width: 60em; margin: 26px auto 0 !important; }
+.also a { margin: 0 8px; white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero.trio { grid-template-columns: 1fr 1fr; padding: 0; gap: 6px; }
+  .hero.trio .slides:nth-child(3) { display: none; }
+  .hero.trio .slides { height: 58svh; }
+  .services ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .services ul { grid-template-columns: 1fr; text-align: center; } }

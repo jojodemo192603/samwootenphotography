@@ -9,13 +9,13 @@
     en.target.classList.add('in');
     io.unobserve(en.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-reveal], [data-wipe], .wall .tile').forEach(el => io.observe(el));
+  document.querySelectorAll('[data-reveal], .grid .tile').forEach(el => io.observe(el));
 
-  // The lens in the name: crossfade through photographs.
-  const lens = [...document.querySelectorAll('.lens img')];
+  // Home slideshow: crossfade through photographs.
+  const lens = [...document.querySelectorAll('.slides img')];
   if (lens.length > 1 && !reduce) {
     let i = 0;
-    setInterval(() => { lens[i].classList.remove('on'); i = (i + 1) % lens.length; lens[i].classList.add('on'); }, 3200);
+    setInterval(() => { lens[i].classList.remove('on'); i = (i + 1) % lens.length; lens[i].classList.add('on'); }, 4500);
   }
 
   // Show finder: filter Diamond Back albums as you type.

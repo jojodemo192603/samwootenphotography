@@ -221,3 +221,35 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
   .lb-prev, .lb-next { top: auto; bottom: 8px; translate: none; }
 }
 @media (max-width: 900px) { .statement p:last-child { display: none; } .statement p { margin-bottom: 0; } }
+
+/* Funnel home: words first, one modest picture, the gallery is a choice */
+.intro-hero { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(28px, 6vw, 96px); align-items: center; max-width: 1240px; margin: 0 auto; padding: clamp(16px, 3vw, 48px) var(--m) clamp(56px, 8vw, 110px); }
+.intro-text .label { text-align: left; margin-bottom: 22px; }
+.intro-text h1 { font-size: clamp(36px, 4.6vw, 64px); margin-bottom: 20px; }
+.lede { font: 400 clamp(20px, 1.9vw, 24px)/1.5 var(--serif); color: var(--muted); max-width: 26em; margin: 0 0 32px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 26px; }
+.intro-hero .slides { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 72svh; justify-self: end; width: 100%; max-width: 460px; }
+.intro-hero .slides img { object-position: 50% 22%; }
+.services ul { margin-bottom: 0; }
+.why { background: var(--soft); padding: clamp(56px, 8vw, 110px) var(--m); }
+.why ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+.why h3 { font-size: 26px; margin-bottom: 10px; }
+.why li p { margin: 0; color: var(--muted); font-size: 16px; }
+.steps { padding-top: clamp(56px, 8vw, 110px); }
+.steps ol { margin-bottom: 48px; }
+.steps p.center, .peek p.center { margin: 0; }
+.peek { padding: 0 var(--m) clamp(64px, 9vw, 120px); max-width: 1100px; margin: 0 auto; }
+.peek-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.4vw, 18px); margin-bottom: 40px; }
+.peek-row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; transition: opacity .4s; }
+.peek-row a:hover img { opacity: .85; }
+@media (max-width: 900px) {
+  .intro-hero { grid-template-columns: 1fr; padding-top: 20px; gap: 32px; }
+  .intro-text { text-align: center; }
+  .intro-text .label { text-align: center; }
+  .lede { margin-left: auto; margin-right: auto; }
+  .actions { justify-content: center; }
+  .intro-hero .slides { aspect-ratio: 1 / 1; max-width: none; max-height: none; }
+  .why ul { grid-template-columns: 1fr; text-align: center; }
+  .peek-row { grid-template-columns: 1fr 1fr; }
+}
+.label { line-height: 1.7; }

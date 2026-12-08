@@ -120,3 +120,62 @@ footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wr
   form { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- Multi-page rebuild additions ---- */
+.topbar { background: var(--ink); color: var(--paper); text-align: center; font: 600 12px/32px var(--body); letter-spacing: .12em; }
+.topbar a { text-decoration: none; }
+.logo img { width: 120px; height: auto; display: block; }
+.site-header.solid { position: sticky; top: 0; background: var(--paper); z-index: 20; }
+nav ul { align-items: center; }
+nav .more { position: relative; }
+nav details summary { cursor: pointer; list-style: none; font: 600 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
+nav details summary::after { content: " ▾"; }
+nav details summary::-webkit-details-marker { display: none; }
+nav details ul { position: absolute; right: 0; top: 28px; display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); padding: 8px 0; min-width: 210px; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+nav details ul a { display: block; padding: 10px 18px; }
+nav a[aria-current="page"] { color: var(--accent); }
+.btn.small { padding: 10px 16px; font-size: 11px; color: #fff; }
+.page-head { padding: clamp(56px, 8vw, 96px) 0 24px; }
+.page-head h1 { font-size: clamp(42px, 6vw, 80px); margin: 14px 0 16px; }
+.page-head p { max-width: 60ch; color: var(--muted); }
+section.tight { padding: 24px 0 clamp(48px, 7vw, 90px); }
+.masonry { columns: 3 320px; column-gap: 12px; }
+.masonry .tile { display: block; margin: 0 0 12px; break-inside: avoid; background: #d8cfc3; overflow: hidden; }
+.masonry img { height: auto; transition: transform .6s ease, opacity .3s; }
+.masonry .tile:hover img { transform: scale(1.02); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(10,9,8,.92); }
+.lightbox img { max-width: 92vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; }
+.lightbox button { position: fixed; background: none; border: 0; color: #fff; font-size: 44px; cursor: pointer; padding: 12px 18px; }
+.lb-close { top: 8px; right: 12px; } .lb-prev { left: 8px; top: 45%; } .lb-next { right: 8px; top: 45%; }
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.center { text-align: center; } .center h2 { margin: 14px 0 24px; }
+.narrow { max-width: 760px; }
+h2.sub { font-size: 34px; margin: 18px 0 24px; }
+.shows { columns: 3 240px; column-gap: 32px; padding: 0; list-style: none; margin: 0; }
+.shows li { break-inside: avoid; border-bottom: 1px solid var(--line); padding: 10px 0; }
+.shows a { text-decoration: none; } .shows a:hover { color: var(--accent); }
+.client-wall { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.client-wall li { background: var(--paper); padding: 44px 20px; text-align: center; font: 400 24px/1.2 var(--display); }
+.social-row a { margin: 0 4px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.subscribe { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 90px); align-items: end; }
+@media (max-width: 1100px) { .cards.four { grid-template-columns: repeat(2, 1fr); } nav ul { gap: 16px; } }
+@media (max-width: 960px) {
+  .site-header .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  nav ul { flex-wrap: wrap; row-gap: 10px; }
+  .cards.four, .client-wall, .subscribe, .form { grid-template-columns: 1fr; }
+}
+
+/* Mobile menu */
+.mnav { display: none; }
+@media (max-width: 960px) {
+  .site-header .wrap { flex-wrap: nowrap; height: 72px; padding-top: 0; padding-bottom: 0; }
+  .site-header nav { display: none; }
+  .logo img { width: 96px; }
+  .mnav { display: block; position: relative; }
+  .mnav summary { list-style: none; cursor: pointer; font: 600 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; padding: 12px 16px; border: 1px solid var(--ink); }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav ul { position: absolute; right: 0; top: 48px; list-style: none; margin: 0; padding: 8px 0; background: var(--paper); border: 1px solid var(--line); min-width: 240px; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .mnav a { display: block; padding: 12px 20px; text-decoration: none; font: 600 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+}

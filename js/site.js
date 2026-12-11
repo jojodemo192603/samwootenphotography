@@ -62,3 +62,41 @@
     });
   }
 })();
+
+// Highlight reels: always moving; drag, swipe or side-scroll to push them forwards or backwards.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.reel-track').forEach(track => {
+    track.classList.add('live');
+    const BASE = 42;                    // resting speed, px per second, leftwards
+    let x = 0, v = 0, period = 1, last = performance.now();
+    let down = false, px = 0, moved = 0, lastMove = 0;
+    const measure = () => { period = Math.max(1, (track.scrollWidth + 10) / 2); };
+    measure(); addEventListener('resize', measure); addEventListener('load', measure);
+    const frame = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!down) { x -= (BASE + v) * dt; v *= Math.pow(0.12, dt); if (Math.abs(v) < 2) v = 0; }
+      x = ((x % period) - period) % period;          // keep within one loop
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    track.addEventListener('pointerdown', ev => { down = true; px = ev.clientX; moved = 0; v = 0; lastMove = performance.now(); });
+    addEventListener('pointermove', ev => {
+      if (!down) return;
+      const dx = ev.clientX - px, now = performance.now(); px = ev.clientX;
+      x += dx; moved += Math.abs(dx);
+      v = -dx / Math.max(0.008, (now - lastMove) / 1000) * 0.9;   // a flick carries on, then eases back to resting speed
+      lastMove = now;
+    });
+    const up = () => { if (down && performance.now() - lastMove > 120) v = 0; down = false; };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    // a drag is not a tap: don't open the photo viewer after one
+    track.addEventListener('click', ev => { if (moved > 8) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    track.addEventListener('dragstart', ev => ev.preventDefault());
+    track.addEventListener('wheel', ev => {
+      if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;     // leave normal page scrolling alone
+      ev.preventDefault(); x -= ev.deltaX; v = ev.deltaX * 6;
+    }, { passive: false });
+  });
+})();

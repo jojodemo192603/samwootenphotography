@@ -70,7 +70,7 @@
     }, (g.zips.length > 1 ? `Download part ${i + 1} of ${g.zips.length}` : 'Download all photos') + ` (${size(z.bytes)})`)),
       // Previews-only gallery: the full-resolution files stay in the photographer's album, opened in a new tab.
       ...[[g.link, 'Download all photos'], [g.link2, 'Second shooter download']].filter(l => l[0])
-        .map(([href, label]) => el('a', { className: 'btn', href, target: '_blank', rel: 'noopener' }, label)), share);
+        .map(([href, label], i) => el('a', { className: i ? 'btn outline' : 'btn', href, target: '_blank', rel: 'noopener' }, label)), share);
     dl.hidden = !g.zips.length;
 
     zips = g.zips;

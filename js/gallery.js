@@ -69,7 +69,9 @@
       className: 'btn', href: `${base}/z/${encodeURIComponent(z.f)}?dl=1`,
     }, (g.zips.length > 1 ? `Download part ${i + 1} of ${g.zips.length}` : 'Download all photos') + ` (${size(z.bytes)})`)),
       // Previews-only gallery: the full-resolution files stay in the photographer's album, opened in a new tab.
-      ...[[g.link, 'Download all photos'], [g.link2, 'Second shooter download']].filter(l => l[0])
+      ...[[g.link, 'Download all photos'], [g.link2, 'Second shooter download'],
+        // Photos added after delivery, as their own zip, so the client doesn't download the whole gallery again.
+        [g.added && `${base}/z/${encodeURIComponent(g.added.f)}?dl=1`, g.added && `Download new photos only (${size(g.added.bytes)})`]].filter(l => l[0])
         .map(([href, label], i) => el('a', { className: i ? 'btn outline' : 'btn', href, target: '_blank', rel: 'noopener' }, label)), share);
     dl.hidden = !g.zips.length;
 

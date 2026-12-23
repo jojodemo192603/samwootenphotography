@@ -367,3 +367,23 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
 .why blockquote { margin: 0 0 22px; font: 400 clamp(25px, 2.7vw, 35px)/1.35 var(--serif); text-wrap: balance; }
 .why p.center { margin: 0; }
 @media (max-width: 900px) { .why ul { grid-template-columns: 1fr; } }
+
+/* Two reels stacked, the second (.back) running the other way */
+.reel.pair { padding-bottom: 10px; }
+.reel.pair.back { padding-bottom: clamp(36px, 5vw, 64px); }
+.reel.pair .tile { height: clamp(260px, 46vh, 520px); }
+.reel.back .reel-track { animation-direction: reverse; }
+
+/* Home: service cards */
+.services h2 { font-size: clamp(32px, 4vw, 52px); margin: -14px 0 clamp(32px, 4vw, 48px); }
+.services ul { gap: clamp(14px, 1.6vw, 22px); }
+.services li a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 34px 20px 28px; background: var(--soft); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s; }
+.services .emoji { font-size: 46px; line-height: 1; margin-bottom: 20px; transition: transform .35s var(--ease); }
+.services li b { margin-top: auto; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font: 400 11px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+.services li p { margin-bottom: 22px; }
+.services li a:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,.09); }
+.services li a:hover .emoji { transform: scale(1.18) rotate(-6deg); }
+
+/* Home: biggest names first; warmer intro */
+.prestige .headliners .names { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.2; margin-bottom: 22px; }
+.about-teaser .friend { font: italic 400 clamp(25px, 2.5vw, 34px)/1.3 var(--serif); }

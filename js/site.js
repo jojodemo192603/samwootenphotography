@@ -68,7 +68,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.reel-track').forEach(track => {
     track.classList.add('live');
-    const BASE = 42;                    // resting speed, px per second, leftwards
+    const BASE = track.closest('.back') ? -42 : 42;   // resting speed, px per second: leftwards, or rightwards for a .back row
     let x = 0, v = 0, period = 1, last = performance.now();
     let down = false, px = 0, moved = 0, lastMove = 0;
     const measure = () => { period = Math.max(1, (track.scrollWidth + 10) / 2); };

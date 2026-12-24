@@ -339,7 +339,7 @@ p.center { margin: 0 0 clamp(40px, 5vw, 64px); }
 .lead-photo { margin: 0; position: relative; }
 .lead-photo img { display: block; width: 100%; height: min(78svh, 820px); object-fit: cover; object-position: 50% 35%; }
 .lead-photo figcaption { position: absolute; left: var(--m); bottom: 18px; color: #fff; font: 500 12px/1 var(--sans, inherit); letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
-@media (max-width: 900px) { .lead-photo img { height: 62svh; } }
+@media (max-width: 900px) { .lead-photo img { height: 62svh; object-position: 40% 35%; } }
 
 /* Client galleries (gallery.html): rows of equal height, in shooting order. */
 .cg { --h: clamp(130px, 21vw, 290px); display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--m) 90px; }

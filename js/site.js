@@ -66,6 +66,8 @@
 // Highlight reels: always moving; drag, swipe or side-scroll to push them forwards or backwards.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // the first photos load with the page, the rest right after it, so nothing is blank when it scrolls in
+  addEventListener('load', () => document.querySelectorAll('.reel img[loading=lazy]').forEach(i => { i.loading = 'eager'; }));
   document.querySelectorAll('.reel-track').forEach(track => {
     track.classList.add('live');
     const BASE = track.closest('.back') ? -42 : 42;   // resting speed, px per second: leftwards, or rightwards for a .back row

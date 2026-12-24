@@ -70,12 +70,13 @@
     track.classList.add('live');
     const BASE = track.closest('.back') ? -42 : 42;   // resting speed, px per second: leftwards, or rightwards for a .back row
     let x = 0, v = 0, period = 1, last = performance.now();
+    const reading = track.closest('.reviews') && matchMedia('(hover: hover)').matches;   // reviews hold still while a mouse is on them
     let down = false, px = 0, moved = 0, lastMove = 0;
     const measure = () => { period = Math.max(1, (track.scrollWidth + 10) / 2); };
     measure(); addEventListener('resize', measure); addEventListener('load', measure);
     const frame = now => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!down) { x -= (BASE + v) * dt; v *= Math.pow(0.12, dt); if (Math.abs(v) < 2) v = 0; }
+      if (!down) { x -= ((reading && track.matches(':hover') ? 0 : BASE) + v) * dt; v *= Math.pow(0.12, dt); if (Math.abs(v) < 2) v = 0; }
       x = ((x % period) - period) % period;          // keep within one loop
       track.style.transform = `translate3d(${x}px,0,0)`;
       requestAnimationFrame(frame);
